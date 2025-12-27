@@ -1,0 +1,131 @@
+super + Return
+    alacritty
+
+super + e
+    thunar
+
+alt + space
+    rofi -show drun -show-icons
+
+super + a
+    ayugram-desktop
+
+super + q
+    bspc node -c
+
+super + shift + q
+    bspc node -k
+
+super + ctrl + q
+    bspc quit
+
+super + v
+    bspc node -t ~floating
+
+super + c
+    bspc node -g sticky
+
+super + f
+    bspc node -t ~fullscreen
+
+super + m
+    bspc desktop -l next
+
+super + w
+    nitrogen --random --set-zoom-fill ~/wallpapers/ && matugen image ~/wallpapers/.current && pywalfox update && betterlockscreen -u ~/wallpapers/.current
+
+super + shift + w
+    nitrogen
+
+super + l
+    rofi -show power-menu -modi power-menu:rofi-power-menu
+
+super + shift + l
+    betterlockscreen -l dim
+
+super + alt + l
+    betterlockscreen -l blur
+
+super + shift + r
+    pkill -USR1 -x sxhkd && bspc wm -r
+
+super + r
+    killall -q polybar; while pgrep -u $UID -x polybar >/dev/null; do sleep 1; done; polybar main &
+
+super + alt + r
+    matugen image ~/wallpapers/.current && pywalfox update
+
+Print
+    flameshot gui
+
+super + Print
+    flameshot full -p ~/Pictures/Screenshots
+
+super + shift + Print
+    flameshot screen -p ~/Pictures/Screenshots
+
+super + {Left,Down,Up,Right}
+    bspc node -f {west,south,north,east}
+
+super + {h,j,k,l}
+    bspc node -f {west,south,north,east}
+
+super + shift + {Left,Down,Up,Right}
+    bspc node -s {west,south,north,east}
+
+super + shift + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+
+super + ctrl + {h,j,k,l}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+super + ctrl + shift + {h,j,k,l}
+    bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+super + ctrl + {Left,Down,Up,Right}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+super + ctrl + shift + {Left,Down,Up,Right}
+    bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+super + {t,shift + t,s,shift + f}
+    bspc node -t {tiled,pseudo_tiled,floating,fullscreen}
+
+super + {1-9,0}
+    bspc desktop -f '^{1-9,10}'
+
+super + shift + {1-9,0}
+    bspc node -d '^{1-9,10}' --follow
+
+super + Tab
+    bspc desktop -f next.local
+
+super + shift + Tab
+    bspc desktop -f prev.local
+
+XF86AudioRaiseVolume
+    wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && dunstify -h string:x-canonical-private-synchronous:audio "Volume: $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}')%"
+
+XF86AudioLowerVolume
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && dunstify -h string:x-canonical-private-synchronous:audio "Volume: $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}')%"
+
+XF86AudioMute
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && dunstify -h string:x-canonical-private-synchronous:audio "Volume: $(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
+
+ctrl + m
+    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && dunstify -h string:x-canonical-private-synchronous:audio "Microphone toggled"
+
+XF86MonBrightnessUp
+    brightnessctl -e4 -n2 set 5%+ && dunstify -h string:x-canonical-private-synchronous:brightness "Brightness: $(brightnessctl -m | cut -d',' -f4)"
+
+XF86MonBrightnessDown
+    brightnessctl -e4 -n2 set 5%- && dunstify -h string:x-canonical-private-synchronous:brightness "Brightness: $(brightnessctl -m | cut -d',' -f4)"
+
+XF86AudioNext
+    playerctl next
+
+XF86AudioPlay
+    playerctl play-pause
+
+XF86AudioPrev
+    playerctl previous

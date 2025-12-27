@@ -1,0 +1,38 @@
+[config]
+reload_apps = true
+reload_apps_list = { alacritty = "touch ~/.config/alacritty/alacritty.toml", dunst = "killall dunst; dunst &", polybar = "killall -q polybar; polybar main &", bspwm = "bspc wm -r" }
+
+[config.custom_keywords]
+wallpaper = "~/wallpapers/.current"
+
+[templates.bspwm-colors]
+input_path = "~/.config/matugen/templates/bspwm-colors.sh"
+output_path = "~/.config/bspwm/colors.sh"
+
+[templates.polybar-colors]
+input_path = "~/.config/matugen/templates/polybar-colors.ini"
+output_path = "~/.config/polybar/colors.ini"
+
+[templates.rofi-colors]
+input_path = "~/.config/matugen/templates/rofi-colors.rasi"
+output_path = "~/.config/rofi/colors.rasi"
+
+[templates.dunst-colors]
+input_path = "~/.config/matugen/templates/dunstrc"
+output_path = "~/.config/dunst/dunstrc"
+
+[templates.alacritty-colors]
+input_path = "~/.config/matugen/templates/alacritty-colors.toml"
+output_path = "~/.config/alacritty/colors.toml"
+
+[templates.picom-colors]
+input_path = "~/.config/matugen/templates/picom-colors.conf"
+output_path = "~/.config/picom/colors.conf"
+
+[templates.gtk-colors]
+input_path = "~/.config/matugen/templates/gtk.css"
+output_path = "~/.config/gtk-3.0/gtk.css"
+
+[templates.qt-colors]
+input_path = "~/.config/matugen/templates/Matugen.colors"
+output_path = "~/.local/share/color-schemes/Matugen.colors"

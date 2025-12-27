@@ -1,0 +1,18 @@
+display_on=0
+span_image=false
+
+lock_timeout=300
+fx_list=(dim blur dimblur pixel dimpixel color)
+dim_level=40
+blur_level=1
+pixel_scale=10,1000
+solid_color=1a1a1a
+
+time_format="%H:%M:%S"
+date_format="%A, %d %B %Y"
+greeter_text="Введите пароль"
+
+accent_color="#88c0d0"
+text_color="#d8dee9"
+wrong_color="#bf616a"
+verifying_color="#a3be8c"

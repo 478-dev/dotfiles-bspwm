@@ -1,0 +1,8 @@
+rofi.color-enabled: true
+rofi.color-window: #1a1a1a, #88c0d0, #88c0d0
+rofi.color-normal: #1a1a1a, #d8dee9, #1a1a1a, #2e3440, #88c0d0
+rofi.color-active: #1a1a1a, #88c0d0, #1a1a1a, #2e3440, #88c0d0
+rofi.color-urgent: #1a1a1a, #bf616a, #1a1a1a, #bf616a, #d8dee9
+
+Xcursor.theme: Adwaita
+Xcursor.size: 36
